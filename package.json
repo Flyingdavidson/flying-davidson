@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "test:lint-tooling": "node scripts/verify-lint-tooling.mjs"
   },
   "dependencies": {
     "@neondatabase/serverless": "^1.1.0",
@@ -25,5 +26,10 @@
     "eslint-config-next": "16.4.5",
     "tailwindcss": "^4",
     "typescript": "^5"
+  },
+  "overrides": {
+    "@typescript-eslint/typescript-estree@8.72.1": {
+      "minimatch": "11.0.4"
+    }
   }
 }

@@ -6,6 +6,7 @@ import AircraftPageClient from "./AircraftPageClient";
 import { aircraft } from "./data";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/hangar/bonanza" },
   title: "Beechcraft Bonanza A36 ZS-SVJ",
   description: aircraft.description,
 };

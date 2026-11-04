@@ -10,6 +10,7 @@ import {
 } from "./data";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/hangar/sea-fury" },
   title: "Hawker Sea Fury",
   description: aircraft.description,
 };

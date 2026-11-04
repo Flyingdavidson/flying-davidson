@@ -6,6 +6,7 @@ import AircraftPageClient from "../zu-agk/AircraftPageClient";
 import { aircraft } from "./data";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/hangar/zu-azx" },
   title: "North American Harvard ZU-AZX",
   description: aircraft.description,
 };

@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/merch" },
   title: "Team 77 Merchandise",
   description:
     "Team 77 merchandise by Flying Davidson. Premium hoodies, T-shirts and accessories, coming soon.",

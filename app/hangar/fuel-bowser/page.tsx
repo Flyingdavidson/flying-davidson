@@ -6,6 +6,7 @@ import AircraftPageClient from "./AircraftPageClient";
 import { aircraft, videos } from "./data";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/hangar/fuel-bowser" },
   title: "AVGAS 100LL Fuel Bowser",
   description: aircraft.description,
 };

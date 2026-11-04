@@ -6,6 +6,7 @@ import AircraftPageClient from "./AircraftPageClient";
 import { aircraft, videos } from "./data";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/hangar/l39" },
   title: "Aero L-39 Albatros",
   description: aircraft.description,
 };

@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import DiwaliLightsClient from "./DiwaliLightsClient";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/media/projects/diwali-lights-2018" },
   title: "Diwali Lights 2018",
   description:
     "Patrick Davidson lights up Durban’s beachfront with a precision night aerobatic display during the Diwali Festival of Lights.",

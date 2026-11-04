@@ -9,6 +9,7 @@ import { getPressContent } from "@/lib/press/storage";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
+  title: "Media Centre",
   alternates: { canonical: "/media" },
 };
 

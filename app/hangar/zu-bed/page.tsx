@@ -6,6 +6,7 @@ import AircraftPageClient from "./AircraftPageClient";
 import { aircraft } from "./data";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/hangar/zu-bed" },
   title: "Boeing Super Stearman ZU-BED",
   description: aircraft.description,
 };

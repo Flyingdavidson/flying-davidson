@@ -37,7 +37,7 @@ export default function StickyNav() {
         <Link
           href="/#top"
           onClick={closeMenu}
-          className="text-xs font-black uppercase tracking-[0.35em] text-white"
+          className="shrink-0 whitespace-nowrap text-xs font-black uppercase tracking-[0.35em] text-white"
         >
           Patrick Davidson
         </Link>
@@ -45,7 +45,7 @@ export default function StickyNav() {
         {/* Desktop Navigation */}
         <nav
           aria-label="Main navigation"
-          className="hidden items-center gap-7 md:flex"
+          className="hidden items-center gap-7 xl:flex"
         >
           {links.map(({ label, href, accent }) => (
             <Link
@@ -104,7 +104,7 @@ export default function StickyNav() {
         <button
           type="button"
           onClick={() => setOpen((current) => !current)}
-          className="flex h-11 w-11 flex-col items-center justify-center gap-1.5 md:hidden"
+          className="flex h-11 w-11 flex-col items-center justify-center gap-1.5 xl:hidden"
           aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open}
           aria-controls="mobile-navigation"
@@ -134,7 +134,7 @@ export default function StickyNav() {
         id="mobile-navigation"
         aria-hidden={!open}
         inert={!open ? true : undefined}
-        className={`border-t border-white/10 bg-black/95 transition-[max-height,border-color] duration-300 md:hidden ${
+        className={`border-t border-white/10 bg-black/95 transition-[max-height,border-color] duration-300 xl:hidden ${
           open
             ? "max-h-[calc(100dvh-85px)] overflow-y-auto overscroll-contain"
             : "max-h-0 overflow-hidden border-transparent"

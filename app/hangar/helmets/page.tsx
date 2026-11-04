@@ -6,6 +6,7 @@ import Gallery from "@/components/media/Gallery";
 import { getGalleryImages } from "@/lib/media/getGalleryImages";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/hangar/helmets" },
   title: "Patrick Davidson Helmet Collection",
   description:
     "Explore Patrick Davidson's three Red Bull flying helmets, including the custom LIFT Aviation AV-2.1 KOR fixed-wing helmet introduced in 2026.",

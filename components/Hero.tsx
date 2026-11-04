@@ -1,6 +1,6 @@
 "use client";
 
-import { getImageProps } from "next/image";
+import Image from "next/image";
 import { useEffect, useState, type CSSProperties } from "react";
 
 export default function Hero() {
@@ -21,30 +21,6 @@ export default function Hero() {
   const nameMove = Math.min(scrollY * 0.08, 45);
   const fade = Math.max(1 - scrollY / 600, 0);
 
-  const {
-    props: { srcSet: mobileSrcSet, ...mobileImageProps },
-  } = getImageProps({
-    src: "/images/hero/hero-mobile.jpg",
-    alt: "Patrick Davidson",
-    fill: true,
-    fetchPriority: "high",
-    loading: "eager",
-    quality: 90,
-    sizes: "100vw",
-  });
-
-  const {
-    props: { srcSet: desktopSrcSet },
-  } = getImageProps({
-    src: "/images/hero/hero-main.webp",
-    alt: "Patrick Davidson",
-    fill: true,
-    fetchPriority: "high",
-    loading: "eager",
-    quality: 90,
-    sizes: "100vw",
-  });
-
   return (
     <section
       id="top"
@@ -56,19 +32,28 @@ export default function Hero() {
           "--hero-image-offset": `${imageMove + 40}px`,
         } as CSSProperties}
       >
-        <picture>
-          <source
-            media="(min-width: 768px)"
-            srcSet={desktopSrcSet}
-            sizes="100vw"
-          />
-          <img
-            {...mobileImageProps}
-            srcSet={mobileSrcSet}
+        <div className="absolute inset-x-0 -bottom-24 top-24 md:hidden">
+          <Image
+            src="/images/hero/hero-mobile.jpg"
             alt="Patrick Davidson"
-            className="object-cover object-[center_top] md:object-[center_18%]"
+            fill
+            fetchPriority="high"
+            quality={90}
+            sizes="100vw"
+            className="object-cover object-[30%_top]"
           />
-        </picture>
+        </div>
+        <div className="absolute inset-0 hidden md:block">
+          <Image
+            src="/images/hero/hero-main.webp"
+            alt="Patrick Davidson"
+            fill
+            fetchPriority="high"
+            quality={90}
+            sizes="100vw"
+            className="object-cover object-[center_18%]"
+          />
+        </div>
       </div>
 
       {/* Overlays */}

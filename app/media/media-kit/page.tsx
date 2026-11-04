@@ -17,9 +17,9 @@ const downloads = [
   {
     title: "High Resolution Photography",
     description:
-      "Editorial photography featuring AIR RACE X, aerobatics, portraits and Team 77 for approved media use.",
+      "Approved high-resolution photography, captions and official media resources featuring Patrick Davidson and Team 77.",
     format: "ZIP",
-    href: "/downloads/patrick-davidson-photography.zip",
+    href: "/press/download/complete-pack",
     download: true,
   },
 ];

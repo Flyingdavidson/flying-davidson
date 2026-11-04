@@ -60,6 +60,16 @@ const nextConfig: NextConfig = {
 
   poweredByHeader: false,
 
+  async redirects() {
+    return [
+      {
+        source: "/downloads/patrick-davidson-photography.zip",
+        destination: "/press/download/complete-pack",
+        permanent: true,
+      },
+    ];
+  },
+
   async headers() {
     return [
       {

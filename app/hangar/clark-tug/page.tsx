@@ -6,6 +6,7 @@ import AircraftPageClient from "./AircraftPageClient";
 import { aircraft, videos } from "./data";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/hangar/clark-tug" },
   title: "Clark CTA 50 Aircraft Tow Tractor",
   description: aircraft.description,
 };

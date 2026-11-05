@@ -4,7 +4,7 @@ import Link from "next/link";
 
 const timeline = [
   {
-    year: "Age 12",
+    year: "Age 11",
     title: "First Aerobatic Win",
     text: "Patrick wins his first aerobatic competition while flying with a safety pilot.",
   },
@@ -33,10 +33,17 @@ const timeline = [
     title: "AIR RACE X World Champion",
     text: "Team 77 claims the AIR RACE X World Championship.",
   },
+  // Verified against lib/championship2026.ts and the official finale report:
+  // https://airracex.com/news/news-11/
+  {
+    year: "2026",
+    title: "Back-to-Back AIR RACE X World Champion",
+    text: "Team 77 defends the AIR RACE X title with victories in Races 3 and 4, finishing level with Yoshihide Muroya on 99 points and winning the championship on race wins.",
+  },
 ];
 
 const highlights = [
-  { value: "2025", label: "AIR RACE X World Champion" },
+  { value: "2025 + 2026", label: "AIR RACE X World Champion" },
   { value: "2016", label: "SkyGP World Champion" },
   { value: "6×", label: "SA Unlimited Champion" },
   { value: "4×", label: "SA Advanced Champion" },
@@ -241,7 +248,7 @@ export default function BiographyPage() {
             </p>
 
             <p>
-              Patrick began competing in aerobatics at just twelve years old,
+              Patrick began competing in aerobatics at just eleven years old,
               flying with a safety pilot. He developed his skills in the Yak-52
               before completing his licence in the legendary North American
               Harvard and competing solo for the first time on his seventeenth
@@ -252,7 +259,7 @@ export default function BiographyPage() {
               By twenty-five he had become South Africa&apos;s youngest National
               Aerobatic Champion. The years that followed brought national
               titles, world championship appearances, Red Bull Air Race podiums
-              and, in 2025, the AIR RACE X World Championship.
+              and back-to-back AIR RACE X World Championships in 2025 and 2026.
             </p>
           </div>
         </div>

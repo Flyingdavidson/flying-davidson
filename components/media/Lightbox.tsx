@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useCallback, useEffect } from "react";
+import { useEffect, useId, useRef } from "react";
 
 type LightboxProps = {
   images: string[];
@@ -9,6 +9,7 @@ type LightboxProps = {
   onClose: () => void;
   onPrevious: () => void;
   onNext: () => void;
+  label?: string;
 };
 
 export default function Lightbox({
@@ -17,51 +18,63 @@ export default function Lightbox({
   onClose,
   onPrevious,
   onNext,
+  label = "Aircraft photo gallery",
 }: LightboxProps) {
-  const handleKeyDown = useCallback(
-    (event: KeyboardEvent) => {
-      if (activeIndex === null) return;
-
-      switch (event.key) {
-        case "Escape":
-          onClose();
-          break;
-
-        case "ArrowLeft":
-          onPrevious();
-          break;
-
-        case "ArrowRight":
-          onNext();
-          break;
-      }
-    },
-    [activeIndex, onClose, onPrevious, onNext]
-  );
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const instructionsId = useId();
+  const isOpen = activeIndex !== null;
 
   useEffect(() => {
-    if (activeIndex === null) {
-      document.body.style.overflow = "";
-      return;
-    }
+    const dialog = dialogRef.current;
+    if (!isOpen || !dialog) return;
 
+    const opener = document.activeElement;
+    const previousOverflow = document.body.style.overflow;
+    // A native modal makes the rest of the document inert, including site navigation.
+    dialog.showModal();
+    closeButtonRef.current?.focus();
     document.body.style.overflow = "hidden";
-    window.addEventListener("keydown", handleKeyDown);
 
     return () => {
-      document.body.style.overflow = "";
-      window.removeEventListener("keydown", handleKeyDown);
+      dialog.close();
+      document.body.style.overflow = previousOverflow;
+      if (opener instanceof HTMLElement && opener.isConnected) {
+        opener.focus({ preventScroll: true });
+      }
     };
-  }, [activeIndex, handleKeyDown]);
+  }, [isOpen]);
 
   if (activeIndex === null) return null;
 
   return (
-    <div
-      className="fixed inset-0 z-[9999] flex bg-black/95 backdrop-blur-sm"
-      role="dialog"
+    <dialog
+      ref={dialogRef}
+      className="fixed inset-0 m-0 h-dvh max-h-none w-screen max-w-none border-0 bg-black/95 p-0 text-white backdrop-blur-sm backdrop:bg-transparent open:flex"
       aria-modal="true"
-      aria-label="Aircraft photo gallery"
+      aria-label={label}
+      aria-describedby={instructionsId}
+      onCancel={(event) => {
+        event.preventDefault();
+        onClose();
+      }}
+      onKeyDown={(event) => {
+        if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+          event.preventDefault();
+          if (event.key === "ArrowLeft") onPrevious();
+          else onNext();
+        }
+
+        if (event.key === "Tab") {
+          event.preventDefault();
+          const buttons = event.currentTarget.querySelectorAll<HTMLButtonElement>("button");
+          const current = Array.from(buttons).findIndex((button) => button === document.activeElement);
+          const next = event.shiftKey
+            ? (current - 1 + buttons.length) % buttons.length
+            : (current + 1) % buttons.length;
+          buttons[next].focus();
+        }
+      }}
       onClick={onClose}
     >
       <div className="relative flex h-full w-full flex-col">
@@ -70,16 +83,17 @@ export default function Lightbox({
           onClick={(event) => event.stopPropagation()}
         >
           <button
+            ref={closeButtonRef}
             type="button"
             onClick={onClose}
-            className="inline-flex items-center gap-3 rounded-full border border-white/20 bg-white/10 px-5 py-3 text-xs font-bold uppercase tracking-[0.25em] text-white transition hover:bg-white hover:text-black"
+            className="inline-flex min-h-11 items-center gap-3 rounded-full border border-white/20 bg-white/10 px-5 py-3 text-xs font-bold uppercase tracking-[0.25em] text-white transition hover:bg-white hover:text-black md:min-h-0"
             aria-label="Close gallery"
           >
             <span aria-hidden="true">←</span>
             Back
           </button>
 
-          <p className="text-xs font-bold uppercase tracking-[0.3em] text-white/60">
+          <p aria-live="polite" aria-atomic="true" className="text-xs font-bold uppercase tracking-[0.3em] text-white/60">
             {activeIndex + 1} / {images.length}
           </p>
 
@@ -115,7 +129,7 @@ export default function Lightbox({
           >
             <Image
               src={images[activeIndex]}
-              alt={`Aircraft gallery image ${activeIndex + 1} of ${
+              alt={`${label}, image ${activeIndex + 1} of ${
                 images.length
               }`}
               fill
@@ -142,11 +156,11 @@ export default function Lightbox({
           className="relative z-50 flex min-h-14 items-center justify-center border-t border-white/10 bg-black/80 px-4"
           onClick={(event) => event.stopPropagation()}
         >
-          <p className="text-[10px] uppercase tracking-[0.3em] text-white/40">
+          <p id={instructionsId} className="text-[10px] uppercase tracking-[0.3em] text-white/40">
             Use arrow keys to navigate · Press Escape to close
           </p>
         </div>
       </div>
-    </div>
+    </dialog>
   );
 }

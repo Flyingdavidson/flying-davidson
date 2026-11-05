@@ -69,52 +69,55 @@ function AnimatedStat({
   suffix: string;
   label: string;
 }) {
-  const [value, setValue] = useState(0);
-  const [started, setStarted] = useState(false);
+  const [value, setValue] = useState(end);
   const ref = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     const element = ref.current;
-    if (!element) return;
+    if (
+      !element ||
+      !("IntersectionObserver" in window) ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) return;
+
+    let animationFrame = 0;
 
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting && !started) {
-          setStarted(true);
+        if (!entry.isIntersecting) return;
+        observer.disconnect();
+
+        const duration = 1400;
+        const startTime = performance.now();
+
+        function animate(now: number) {
+          const progress = Math.min((now - startTime) / duration, 1);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          setValue(Math.floor(eased * end));
+
+          if (progress < 1) {
+            animationFrame = requestAnimationFrame(animate);
+          }
         }
+
+        animationFrame = requestAnimationFrame(animate);
       },
       { threshold: 0.35 }
     );
 
     observer.observe(element);
 
-    return () => observer.disconnect();
-  }, [started]);
-
-  useEffect(() => {
-    if (!started) return;
-
-    const duration = 1400;
-    const startTime = performance.now();
-
-    function animate(now: number) {
-      const progress = Math.min((now - startTime) / duration, 1);
-      const eased = 1 - Math.pow(1 - progress, 3);
-      setValue(Math.floor(eased * end));
-
-      if (progress < 1) {
-        requestAnimationFrame(animate);
-      }
-    }
-
-    requestAnimationFrame(animate);
-  }, [started, end]);
+    return () => {
+      observer.disconnect();
+      cancelAnimationFrame(animationFrame);
+    };
+  }, [end]);
 
   return (
     <div ref={ref}>
       <p className="text-4xl font-black">
-        {value.toLocaleString()}
-        {suffix}
+        <span className="sr-only">{end.toLocaleString("en-US")}{suffix}</span>
+        <span aria-hidden="true">{value.toLocaleString("en-US")}{suffix}</span>
       </p>
       <p className="mt-2 text-[10px] uppercase tracking-[0.3em] text-white/40">
         {label}

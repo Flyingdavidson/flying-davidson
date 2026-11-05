@@ -142,7 +142,11 @@ export default function Edge540PageClient({
               <button
                 key={src}
                 type="button"
-                onClick={() => setActiveImage(index)}
+                onClick={(event) => {
+                  // Safari does not focus buttons on pointer activation by default.
+                  event.currentTarget.focus({ preventScroll: true });
+                  setActiveImage(index);
+                }}
                 aria-label={`Open Edge 540 V3 image ${index + 1}`}
                 className={`group relative overflow-hidden rounded-xl bg-white/5 text-left md:rounded-2xl ${
                   isWide
@@ -209,6 +213,7 @@ export default function Edge540PageClient({
       </section>
 
       <Lightbox
+        label="Edge 540 V3 photo gallery"
         images={gallery}
         activeIndex={activeImage}
         onClose={closeLightbox}

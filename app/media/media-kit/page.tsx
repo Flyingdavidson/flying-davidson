@@ -27,7 +27,8 @@ const downloads = [
 const socialLinks = [
   {
     title: "Instagram",
-    handle: "@flyingdavidson",
+    // Official team profile: https://airracex.com/teams/patrick/
+    handle: "@flying_davidson",
     href: "https://www.instagram.com/flying_davidson",
   },
   {
@@ -213,7 +214,7 @@ export default function MediaKitPage() {
       href={social.href}
       target="_blank"
       rel="noopener noreferrer"
-      className="group relative overflow-hidden border border-white/10 bg-white/[0.03] p-8 transition duration-300 hover:-translate-y-2 hover:border-yellow-400/70 hover:bg-white/[0.05]"
+      className="group @container relative overflow-hidden border border-white/10 bg-white/[0.03] p-8 transition duration-300 hover:-translate-y-2 hover:border-yellow-400/70 hover:bg-white/[0.05]"
     >
       <div className="absolute right-6 top-6 text-5xl font-black text-white/5 transition group-hover:text-yellow-400/10">
         ↗
@@ -223,7 +224,7 @@ export default function MediaKitPage() {
         {social.title}
       </p>
 
-      <h3 className="mt-5 text-3xl font-black uppercase">
+      <h3 className={`mt-5 font-black uppercase ${social.title === "Instagram" ? "text-[min(1.875rem,9.5cqw)]" : "text-3xl"}`}>
         {social.handle}
       </h3>
 

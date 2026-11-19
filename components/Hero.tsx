@@ -1,7 +1,15 @@
 "use client";
 
-import Image from "next/image";
+import Image, { getImageProps } from "next/image";
 import { useEffect, useState, type CSSProperties } from "react";
+
+const { props: desktopHero } = getImageProps({
+  src: "/images/hero/hero-main.webp",
+  alt: "Patrick Davidson",
+  fill: true,
+  quality: 90,
+  sizes: "100vw",
+});
 
 export default function Hero() {
   const [scrollY, setScrollY] = useState(0);
@@ -32,28 +40,18 @@ export default function Hero() {
           "--hero-image-offset": `${imageMove + 40}px`,
         } as CSSProperties}
       >
-        <div className="absolute inset-x-0 -bottom-24 top-24 md:hidden">
+        <picture className="absolute inset-x-0 -bottom-24 top-24 md:inset-0">
+          <source media="(min-width: 48rem)" srcSet={desktopHero.srcSet} sizes="100vw" />
           <Image
             src="/images/hero/hero-mobile.jpg"
             alt="Patrick Davidson"
             fill
+            loading="eager"
             fetchPriority="high"
-            quality={90}
             sizes="100vw"
-            className="object-cover object-[30%_top]"
+            className="object-cover object-[30%_top] md:object-[center_18%]"
           />
-        </div>
-        <div className="absolute inset-0 hidden md:block">
-          <Image
-            src="/images/hero/hero-main.webp"
-            alt="Patrick Davidson"
-            fill
-            fetchPriority="high"
-            quality={90}
-            sizes="100vw"
-            className="object-cover object-[center_18%]"
-          />
-        </div>
+        </picture>
       </div>
 
       {/* Overlays */}

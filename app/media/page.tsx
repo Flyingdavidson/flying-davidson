@@ -2,9 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import NewsArticleList from "@/components/media/NewsArticleList";
-import { newsArticles } from "@/lib/news";
-import { isPressPublished } from "@/lib/press/publication";
-import { getPressContent } from "@/lib/press/storage";
+import { getVisibleNewsArticles } from "@/lib/news";
 
 export const dynamic = "force-dynamic";
 
@@ -14,7 +12,8 @@ export const metadata: Metadata = {
 };
 
 export default async function NewsPage() {
-  const visibleArticles = isPressPublished() ? [(await getPressContent()).news, ...newsArticles] : newsArticles;
+  const visibleArticles = await getVisibleNewsArticles();
+
   return (
     <main className="bg-black text-white">
       <section className="relative min-h-screen overflow-hidden">

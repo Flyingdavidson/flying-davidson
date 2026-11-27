@@ -2,19 +2,12 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import NewsArticleList from "@/components/media/NewsArticleList";
-import { newsArticles } from "@/lib/news";
-import { isPressPublished } from "@/lib/press/publication";
-import { getPressContent } from "@/lib/press/storage";
+import { getVisibleNewsArticles } from "@/lib/news";
 
 export const dynamic = "force-dynamic";
 
 export default async function NewsPage() {
-  const visibleArticles = [...newsArticles];
-
-  if (isPressPublished()) {
-    // Keep the latest independent coverage in the lead position.
-    visibleArticles.splice(3, 0, (await getPressContent()).news);
-  }
+  const visibleArticles = await getVisibleNewsArticles();
 
   return (
     <main className="bg-black text-white">

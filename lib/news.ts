@@ -1,14 +1,52 @@
+import { isPressPublished } from "@/lib/press/publication";
+import { getPressContent } from "@/lib/press/storage";
+
 export type NewsArticle = {
   category: string;
   date: string;
   title: string;
   text: string;
   href: string;
+  linkLabel?: string;
 };
 
-// Official stories from https://airracex.com/news/ and selected media coverage,
-// checked 14 September 2026. Keep the archive newest first.
-export const newsArticles: NewsArticle[] = [
+const newsArticles: NewsArticle[] = [
+  {
+    category: "The Herald",
+    date: "23 November 2026",
+    title: "Davidson Brothers Take Second at the PE 3-Hour",
+    text: "Patrick and his brother Nick shared the Stu Davidson & Sons Supercup Polo at Aldo Scribante Raceway. The pair led the endurance race before a late penalty dropped them to second. They also took home the Index of Performance award.",
+    href: "https://theherald.co.za/sport/more-sport/2026-11-23-snyman-claims-prestigious-woolavington-cup-at-aldo-scribante/",
+  },
+  {
+    category: "SABC News",
+    date: "25 September 2026",
+    title: "Gqeberha Pilot Davidson Reflects on Title Defence",
+    text: "Patrick joins SABC News to reflect on winning a second consecutive AIR RACE X world championship for South Africa.",
+    href: "https://www.youtube.com/watch?v=QYvq_6otTro",
+    linkLabel: "Watch on YouTube",
+  },
+  {
+    category: "African Pilot",
+    date: "22 September 2026",
+    title: "Patrick Davidson Wins 2026 AIR RACE X Finale and Retains Championship",
+    text: "African Pilot covers Team 77’s season finale and the Emotive-backed Edge 540 V3 that Patrick flew to his second world title.",
+    href: "https://africanpilot.africa/patrick-davidson-air-race-x-2026/",
+  },
+  {
+    category: "Pilot’s Post",
+    date: "20 September 2026",
+    title: "Patrick Davidson – 2026 Air Race X World Champion",
+    text: "Willie Bodenstein traces Patrick’s flying career from childhood airsickness and lessons in a Yak-52 to his first international podiums and the title decider against Yoshihide Muroya.",
+    href: "https://pilotspost.co.za/PsPpyarn3877",
+  },
+  {
+    category: "PE Express",
+    date: "15 September 2026",
+    title: "Gqeberha Pilot Davidson Claims Second Air Race X Championship",
+    text: "Patrick’s hometown paper reports on the win he brought home to the Eastern Cape and Emotive’s support across both championship seasons.",
+    href: "https://novanews.co.za/peexpress/gqeberha-pilot-davidson-claims-second-air-race-x-championship/",
+  },
   {
     category: "AIR RACE X",
     date: "14 September 2026",
@@ -115,3 +153,10 @@ export const newsArticles: NewsArticle[] = [
     href: "https://airracex.com/news/news-03/",
   },
 ];
+
+export async function getVisibleNewsArticles() {
+  if (!isPressPublished()) return newsArticles;
+
+  const { news } = await getPressContent();
+  return [...newsArticles, news].sort((a, b) => Date.parse(b.date) - Date.parse(a.date));
+}

@@ -31,6 +31,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/media/biography",
     "/media/media-kit",
     "/media/news",
+    "/media/news/air-race-x-2027",
     "/media/news/air-race-x-2026-schedule",
     "/media/news/air-race-x-race-2-preview",
     "/media/news/emotive-backs-patrick-davidson",

@@ -10,7 +10,16 @@ export type NewsArticle = {
   linkLabel?: string;
 };
 
+export const airRaceX2027Announcement: NewsArticle = {
+  category: "AIR RACE X",
+  date: "4 December 2026",
+  title: "Patrick Davidson and Team 77 Chase Third Straight AIR RACE X Title in 2027",
+  text: "Team 77 will open its title defence from South Africa before joining the field in the United States for the first two live races in AIR RACE X history.",
+  href: "/media/news/air-race-x-2027",
+};
+
 const newsArticles: NewsArticle[] = [
+  airRaceX2027Announcement,
   {
     category: "The Herald",
     date: "23 November 2026",
